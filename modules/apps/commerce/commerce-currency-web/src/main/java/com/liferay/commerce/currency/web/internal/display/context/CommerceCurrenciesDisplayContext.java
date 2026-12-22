@@ -14,6 +14,7 @@ import com.liferay.commerce.currency.constants.CommerceCurrencyPortletKeys;
 import com.liferay.commerce.currency.model.CommerceCurrency;
 import com.liferay.commerce.currency.service.CommerceCurrencyService;
 import com.liferay.commerce.currency.util.CommercePriceFormatter;
+import com.liferay.commerce.currency.util.ExchangeRateProvider;
 import com.liferay.commerce.currency.util.ExchangeRateProviderRegistry;
 import com.liferay.commerce.currency.web.internal.util.CommerceCurrencyUtil;
 import com.liferay.commerce.product.constants.CPField;
@@ -188,6 +189,22 @@ public class CommerceCurrenciesDisplayContext {
 
 	public Iterable<String> getExchangeRateProviderKeys() {
 		return _exchangeRateProviderRegistry.getExchangeRateProviderKeys();
+	}
+
+	public String getExchangeRateProviderLabel(String key) {
+		ExchangeRateProvider exchangeRateProvider =
+			_exchangeRateProviderRegistry.getExchangeRateProvider(key);
+
+		if (exchangeRateProvider != null) {
+			String label = exchangeRateProvider.getLabel(
+				_httpServletRequest.getLocale());
+
+			if (Validator.isNotNull(label)) {
+				return label;
+			}
+		}
+
+		return LanguageUtil.get(_httpServletRequest, key);
 	}
 
 	public List<FDSActionDropdownItem> getFDSActionDropdownItems()

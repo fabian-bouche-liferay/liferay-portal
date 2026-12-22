@@ -9,6 +9,8 @@ import com.liferay.commerce.currency.model.CommerceCurrency;
 
 import java.math.BigDecimal;
 
+import java.util.Locale;
+
 /**
  * @author Marco Leo
  * @author Alessio Antonio Rendina
@@ -19,5 +21,13 @@ public interface ExchangeRateProvider {
 			CommerceCurrency primaryCommerceCurrency,
 			CommerceCurrency secondaryCommerceCurrency)
 		throws Exception;
+
+	/**
+	 * Returns the name the administrator sees when choosing the provider, or
+	 * <code>null</code> to show the translation of its key.
+	 */
+	public default String getLabel(Locale locale) {
+		return null;
+	}
 
 }
