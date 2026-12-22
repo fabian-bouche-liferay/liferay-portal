@@ -55,6 +55,19 @@ public class CETLabelUtil {
 			return "commerce-checkout-step";
 		}
 		else if (Objects.equals(
+					type,
+					ClientExtensionEntryConstants.
+						TYPE_COMMERCE_PRODUCT_RENDERER)) {
+
+			return "commerce-product-renderer";
+		}
+		else if (Objects.equals(
+					type,
+					ClientExtensionEntryConstants.TYPE_COMMERCE_PRODUCT_TYPE)) {
+
+			return "commerce-product-type";
+		}
+		else if (Objects.equals(
 					type, ClientExtensionEntryConstants.TYPE_CUSTOM_ELEMENT)) {
 
 			return "custom-element";

@@ -14,6 +14,8 @@ taglib uri="http://liferay.com/tld/react" prefix="react" %>
 page import="com.liferay.client.extension.exception.ClientExtensionEntryTypeSettingsException" %><%@
 page import="com.liferay.client.extension.type.AudiencesCustomAttributesCET" %><%@
 page import="com.liferay.client.extension.type.CommerceCheckoutStepCET" %><%@
+page import="com.liferay.client.extension.type.CommerceProductRendererCET" %><%@
+page import="com.liferay.client.extension.type.CommerceProductTypeCET" %><%@
 page import="com.liferay.client.extension.type.CustomElementCET" %><%@
 page import="com.liferay.client.extension.type.EditorConfigContributorCET" %><%@
 page import="com.liferay.client.extension.type.FDSCellRendererCET" %><%@

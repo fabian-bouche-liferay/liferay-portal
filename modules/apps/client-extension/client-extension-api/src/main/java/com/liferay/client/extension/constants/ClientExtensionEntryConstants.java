@@ -16,6 +16,12 @@ public class ClientExtensionEntryConstants {
 	public static final String TYPE_COMMERCE_CHECKOUT_STEP =
 		"commerceCheckoutStep";
 
+	public static final String TYPE_COMMERCE_PRODUCT_RENDERER =
+		"commerceProductRenderer";
+
+	public static final String TYPE_COMMERCE_PRODUCT_TYPE =
+		"commerceProductType";
+
 	public static final String TYPE_CUSTOM_ELEMENT = "customElement";
 
 	public static final String TYPE_EDITOR_CONFIG_CONTRIBUTOR =

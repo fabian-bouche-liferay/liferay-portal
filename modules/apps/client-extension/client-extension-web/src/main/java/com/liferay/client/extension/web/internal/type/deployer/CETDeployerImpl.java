@@ -9,7 +9,6 @@ import com.liferay.application.list.PanelApp;
 import com.liferay.application.list.adapter.PortletPanelAppAdapter;
 import com.liferay.client.extension.constants.ClientExtensionEntryConstants;
 import com.liferay.client.extension.type.CET;
-import com.liferay.client.extension.type.CommerceCheckoutStepCET;
 import com.liferay.client.extension.type.CustomElementCET;
 import com.liferay.client.extension.type.EditorConfigContributorCET;
 import com.liferay.client.extension.type.IFrameCET;
@@ -30,7 +29,6 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.editor.configuration.EditorConfigContributor;
 import com.liferay.portal.kernel.json.JSONFactory;
 import com.liferay.portal.kernel.model.Release;
-import com.liferay.portal.kernel.module.service.Snapshot;
 import com.liferay.portal.kernel.portlet.ConfigurationAction;
 import com.liferay.portal.kernel.portlet.FriendlyURLMapper;
 import com.liferay.portal.kernel.service.PortletLocalService;
@@ -63,9 +61,15 @@ public class CETDeployerImpl implements CETDeployer {
 	public List<ServiceRegistration<?>> deploy(CET cet) {
 		if (Objects.equals(
 				cet.getType(),
-				ClientExtensionEntryConstants.TYPE_COMMERCE_CHECKOUT_STEP)) {
+				ClientExtensionEntryConstants.TYPE_COMMERCE_CHECKOUT_STEP) ||
+			Objects.equals(
+				cet.getType(),
+				ClientExtensionEntryConstants.TYPE_COMMERCE_PRODUCT_RENDERER) ||
+			Objects.equals(
+				cet.getType(),
+				ClientExtensionEntryConstants.TYPE_COMMERCE_PRODUCT_TYPE)) {
 
-			return _deploy((CommerceCheckoutStepCET)cet);
+			return _deployCommerceCET(cet);
 		}
 		else if (Objects.equals(
 					cet.getType(),
@@ -104,19 +108,6 @@ public class CETDeployerImpl implements CETDeployer {
 	@Activate
 	protected void activate(BundleContext bundleContext) {
 		_bundleContext = bundleContext;
-	}
-
-	private List<ServiceRegistration<?>> _deploy(
-		CommerceCheckoutStepCET commerceCheckoutStepCET) {
-
-		CommerceCETDeployer commerceCETDeployer =
-			_commerceCETDeployerSnapshot.get();
-
-		if (commerceCETDeployer == null) {
-			return Collections.emptyList();
-		}
-
-		return commerceCETDeployer.deploy(commerceCheckoutStepCET);
 	}
 
 	private List<ServiceRegistration<?>> _deploy(
@@ -242,6 +233,10 @@ public class CETDeployerImpl implements CETDeployer {
 				).build()));
 	}
 
+	private List<ServiceRegistration<?>> _deployCommerceCET(CET cet) {
+		return _commerceCETDeployer.deploy(cet);
+	}
+
 	private String _getPortletId(CET cet) {
 		return StringBundler.concat(
 			"com_liferay_client_extension_web_internal_portlet_",
@@ -258,11 +253,10 @@ public class CETDeployerImpl implements CETDeployer {
 			clazz, registrable, registrable.getDictionary());
 	}
 
-	private static final Snapshot<CommerceCETDeployer>
-		_commerceCETDeployerSnapshot = new Snapshot<>(
-			CETDeployerImpl.class, CommerceCETDeployer.class);
-
 	private BundleContext _bundleContext;
+
+	@Reference
+	private CommerceCETDeployer _commerceCETDeployer;
 
 	@Reference
 	private JSONFactory _jsonFactory;

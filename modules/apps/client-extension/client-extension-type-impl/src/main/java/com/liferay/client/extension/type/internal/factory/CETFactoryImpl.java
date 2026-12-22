@@ -235,6 +235,12 @@ public class CETFactoryImpl implements CETFactory {
 			ClientExtensionEntryConstants.TYPE_COMMERCE_CHECKOUT_STEP,
 			new CommerceCheckoutStepCETImplFactoryImpl()
 		).put(
+			ClientExtensionEntryConstants.TYPE_COMMERCE_PRODUCT_RENDERER,
+			new CommerceProductRendererCETImplFactoryImpl()
+		).put(
+			ClientExtensionEntryConstants.TYPE_COMMERCE_PRODUCT_TYPE,
+			new CommerceProductTypeCETImplFactoryImpl()
+		).put(
 			ClientExtensionEntryConstants.TYPE_CUSTOM_ELEMENT,
 			new CustomElementCETImplFactoryImpl()
 		).put(
