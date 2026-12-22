@@ -1,0 +1,12 @@
+assemble:
+    -   from: build/vite
+        into: static
+clarity-theater-show-product-type:
+    htmlElementName: clarity-theater-seating-plan-editor
+    name: Clarity Theater Show Product Type
+    productTypeLabel: Theater Show
+    productTypeName: theater-show
+    type: commerceProductType
+    urls:
+        -   "*.js"
+    useESM: true

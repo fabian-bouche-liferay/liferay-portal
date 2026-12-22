@@ -1,0 +1,16 @@
+assemble:
+    -   from: batch
+        into: batch
+clarity-theater-show-batch:
+    name: Clarity Theater Show Batch
+    oAuthApplicationHeadlessServer: clarity-theater-show-batch-oahs
+    type: batch
+clarity-theater-show-batch-oahs:
+    .serviceAddress: localhost:8080
+    .serviceScheme: http
+    name: Clarity Theater Show OAuth Application Headless Server
+    scopes:
+        -   Liferay.Headless.Admin.User.everything
+        -   Liferay.Headless.Batch.Engine.everything
+        -   Liferay.Object.Admin.REST.everything
+    type: oAuthApplicationHeadlessServer

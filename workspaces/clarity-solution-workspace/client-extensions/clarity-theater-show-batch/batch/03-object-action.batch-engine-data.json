@@ -1,0 +1,33 @@
+{
+	"configuration": {
+		"className": "com.liferay.object.admin.rest.dto.v1_0.ObjectAction",
+		"parameters": {
+			"containsHeaders": "true",
+			"createStrategy": "INSERT",
+			"externalReferenceCode": "L_COMMERCE_ORDER_ITEM",
+			"importStrategy": "ON_ERROR_CONTINUE",
+			"onErrorFail": "false",
+			"taskItemDelegateName": "DEFAULT"
+		}
+	},
+	"items": [
+		{
+			"active": true,
+			"conditionExpression": "",
+			"description": {
+				"en_US": "Holds the seats chosen for a new theater cart line."
+			},
+			"errorMessage": {
+				"en_US": "Unable to hold the seats of the cart line."
+			},
+			"externalReferenceCode": "CLARITY_HOLD_CHOSEN_SEATS",
+			"label": {
+				"en_US": "Hold Chosen Seats"
+			},
+			"name": "holdChosenSeats",
+			"objectActionExecutorKey": "function#clarity-solution-etc-spring-boot-seat-reservation-action",
+			"objectActionTriggerKey": "onAfterAdd",
+			"parameters": {}
+		}
+	]
+}

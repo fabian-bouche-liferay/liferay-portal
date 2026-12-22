@@ -1,0 +1,59 @@
+{
+	"configuration": {
+		"className": "com.liferay.object.admin.rest.dto.v1_0.ObjectRelationship",
+		"parameters": {
+			"containsHeaders": "true",
+			"createStrategy": "UPSERT",
+			"importStrategy": "ON_ERROR_FAIL",
+			"onErrorFail": "true",
+			"taskItemDelegateName": "DEFAULT",
+			"updateStrategy": "UPDATE"
+		}
+	},
+	"items": [
+		{
+			"deletionType": "cascade",
+			"externalReferenceCode": "CLARITY_ACCOUNT_TO_SEAT_RESERVATIONS",
+			"label": {
+				"en_US": "Seat Reservations"
+			},
+			"name": "accountToSeatReservations",
+			"objectDefinitionExternalReferenceCode1": "L_ACCOUNT",
+			"objectDefinitionExternalReferenceCode2": "CLARITY_SEAT_RESERVATION",
+			"type": "oneToMany"
+		},
+		{
+			"deletionType": "cascade",
+			"externalReferenceCode": "CLARITY_ORDER_ITEM_TO_SEAT_RESERVATIONS",
+			"label": {
+				"en_US": "Seat Reservations"
+			},
+			"name": "orderItemToSeatReservations",
+			"objectDefinitionExternalReferenceCode1": "L_COMMERCE_ORDER_ITEM",
+			"objectDefinitionExternalReferenceCode2": "CLARITY_SEAT_RESERVATION",
+			"type": "oneToMany"
+		},
+		{
+			"deletionType": "cascade",
+			"externalReferenceCode": "CLARITY_PRODUCT_TO_SEAT_RESERVATIONS",
+			"label": {
+				"en_US": "Seat Reservations"
+			},
+			"name": "productToSeatReservations",
+			"objectDefinitionExternalReferenceCode1": "L_COMMERCE_PRODUCT_DEFINITION",
+			"objectDefinitionExternalReferenceCode2": "CLARITY_SEAT_RESERVATION",
+			"type": "oneToMany"
+		},
+		{
+			"deletionType": "cascade",
+			"externalReferenceCode": "CLARITY_PRODUCT_TO_THEATER_SEATS",
+			"label": {
+				"en_US": "Theater Seats"
+			},
+			"name": "productToTheaterSeats",
+			"objectDefinitionExternalReferenceCode1": "L_COMMERCE_PRODUCT_DEFINITION",
+			"objectDefinitionExternalReferenceCode2": "CLARITY_THEATER_SEAT",
+			"type": "oneToMany"
+		}
+	]
+}

@@ -1,0 +1,457 @@
+{
+	"configuration": {
+		"className": "com.liferay.object.admin.rest.dto.v1_0.ObjectDefinition",
+		"parameters": {
+			"containsHeaders": "true",
+			"createStrategy": "UPSERT",
+			"importStrategy": "ON_ERROR_FAIL",
+			"onErrorFail": "true",
+			"taskItemDelegateName": "DEFAULT",
+			"updateStrategy": "UPDATE"
+		}
+	},
+	"items": [
+		{
+			"active": true,
+			"enableCategorization": false,
+			"enableComments": false,
+			"enableObjectEntryHistory": false,
+			"panelCategoryKey": "control_panel.object",
+			"scope": "company",
+			"status": {
+				"code": 0
+			},
+			"externalReferenceCode": "CLARITY_LENS_SPECIFICATION",
+			"name": "LensSpecification",
+			"label": {
+				"en_US": "Lens Specification"
+			},
+			"pluralLabel": {
+				"en_US": "Lens Specifications"
+			},
+			"titleObjectFieldName": "design",
+			"objectFields": [
+				{
+					"DBType": "String",
+					"businessType": "Text",
+					"externalReferenceCode": "CLARITY_LENS_SPECIFICATION_DESIGN",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Design"
+					},
+					"name": "design",
+					"readOnly": "false",
+					"required": true,
+					"state": false,
+					"type": "String",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_LENS_SPECIFICATION_LENS_INDEX",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Index"
+					},
+					"name": "lensIndex",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_LENS_SPECIFICATION_MIN_SPHERE",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Min Sphere"
+					},
+					"name": "minSphere",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_LENS_SPECIFICATION_MAX_SPHERE",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Max Sphere"
+					},
+					"name": "maxSphere",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_LENS_SPECIFICATION_MAX_CYLINDER",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Max Cylinder"
+					},
+					"name": "maxCylinder",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_LENS_SPECIFICATION_SUPPLIER_COST",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Supplier Cost"
+					},
+					"name": "supplierCost",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double"
+				},
+				{
+					"DBType": "Long",
+					"businessType": "Relationship",
+					"externalReferenceCode": "CLARITY_LENS_SPECIFICATION_PRODUCT",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Product"
+					},
+					"name": "r_productToLensSpecifications_CProductId",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Long",
+					"objectFieldSettings": [
+						{
+							"name": "objectDefinition1ShortName",
+							"value": "CPDefinition"
+						},
+						{
+							"name": "objectRelationshipERCObjectFieldName",
+							"value": "r_productToLensSpecifications_CProductERC"
+						},
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					],
+					"objectDefinitionExternalReferenceCode1": "L_COMMERCE_PRODUCT_DEFINITION",
+					"objectDefinitionScope1": "company",
+					"objectDefinitionSystem1": true,
+					"objectRelationshipExternalReferenceCode": "CLARITY_PRODUCT_TO_LENS_SPECIFICATIONS",
+					"relationshipType": "oneToMany"
+				}
+			]
+		},
+		{
+			"active": true,
+			"enableCategorization": false,
+			"enableComments": false,
+			"enableObjectEntryHistory": false,
+			"panelCategoryKey": "control_panel.object",
+			"scope": "company",
+			"status": {
+				"code": 0
+			},
+			"externalReferenceCode": "CLARITY_PRESCRIPTION",
+			"name": "Prescription",
+			"label": {
+				"en_US": "Prescription"
+			},
+			"pluralLabel": {
+				"en_US": "Prescriptions"
+			},
+			"titleObjectFieldName": "patientName",
+			"accountEntryRestricted": true,
+			"accountEntryRestrictedObjectFieldName": "r_accountToPrescriptions_accountEntryId",
+			"objectFields": [
+				{
+					"DBType": "String",
+					"businessType": "Text",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_PATIENT_NAME",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Patient Name"
+					},
+					"name": "patientName",
+					"readOnly": "false",
+					"required": true,
+					"state": false,
+					"type": "String"
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_RIGHT_SPHERE",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Right Sphere"
+					},
+					"name": "rightSphere",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double"
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_RIGHT_CYLINDER",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Right Cylinder"
+					},
+					"name": "rightCylinder",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double"
+				},
+				{
+					"DBType": "Integer",
+					"businessType": "Integer",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_RIGHT_AXIS",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Right Axis"
+					},
+					"name": "rightAxis",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Integer"
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_LEFT_SPHERE",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Left Sphere"
+					},
+					"name": "leftSphere",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double"
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_LEFT_CYLINDER",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Left Cylinder"
+					},
+					"name": "leftCylinder",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double"
+				},
+				{
+					"DBType": "Integer",
+					"businessType": "Integer",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_LEFT_AXIS",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Left Axis"
+					},
+					"name": "leftAxis",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Integer"
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_ADDITION",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Addition"
+					},
+					"name": "addition",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double"
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_PUPILLARY_DISTANCE",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Pupillary Distance"
+					},
+					"name": "pupillaryDistance",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double"
+				},
+				{
+					"DBType": "Date",
+					"businessType": "Date",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_VALID_UNTIL",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Valid Until"
+					},
+					"name": "validUntil",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Date"
+				},
+				{
+					"DBType": "Date",
+					"businessType": "Date",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_LAST_NOTIFIED_VALID_UNTIL",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Last Notified Valid Until"
+					},
+					"name": "lastNotifiedValidUntil",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Date"
+				},
+				{
+					"DBType": "Long",
+					"businessType": "Relationship",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_ACCOUNT",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Account"
+					},
+					"name": "r_accountToPrescriptions_accountEntryId",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Long",
+					"objectDefinitionExternalReferenceCode1": "L_ACCOUNT",
+					"objectDefinitionScope1": "company",
+					"objectDefinitionSystem1": true,
+					"objectRelationshipExternalReferenceCode": "CLARITY_ACCOUNT_TO_PRESCRIPTIONS",
+					"relationshipType": "oneToMany",
+					"objectFieldSettings": [
+						{
+							"name": "objectDefinition1ShortName",
+							"value": "AccountEntry"
+						},
+						{
+							"name": "objectRelationshipERCObjectFieldName",
+							"value": "r_accountToPrescriptions_accountEntryERC"
+						}
+					]
+				}
+			],
+			"objectRelationships": [
+				{
+					"deletionType": "disassociate",
+					"externalReferenceCode": "CLARITY_PRESCRIPTION_TO_ORDER_ITEMS",
+					"label": {
+						"en_US": "Prescription"
+					},
+					"name": "prescriptionToOrderItems",
+					"objectDefinitionExternalReferenceCode1": "CLARITY_PRESCRIPTION",
+					"objectDefinitionExternalReferenceCode2": "L_COMMERCE_ORDER_ITEM",
+					"type": "oneToMany",
+					"objectField": {
+						"businessType": "Relationship",
+						"externalReferenceCode": "CLARITY_ORDER_ITEM_PRESCRIPTION",
+						"label": {
+							"en_US": "Prescription"
+						},
+						"objectFieldSettings": [
+							{
+								"name": "storefrontVisibility",
+								"value": "readWrite"
+							}
+						]
+					}
+				}
+			],
+			"objectActions": [
+				{
+					"active": true,
+					"description": {
+						"en_US": "Tells the prescription managers that the prescription expires soon."
+					},
+					"errorMessage": {
+						"en_US": "Unable to notify the prescription managers."
+					},
+					"label": {
+						"en_US": "Notify Expiring Soon"
+					},
+					"name": "notifyExpiringSoon",
+					"objectActionExecutorKey": "notification",
+					"objectActionTriggerKey": "standalone",
+					"parameters": {
+						"notificationTemplateExternalReferenceCode": "CLARITY_PRESCRIPTION_EXPIRING_SOON",
+						"type": "userNotification"
+					}
+				}
+			]
+		}
+	]
+}

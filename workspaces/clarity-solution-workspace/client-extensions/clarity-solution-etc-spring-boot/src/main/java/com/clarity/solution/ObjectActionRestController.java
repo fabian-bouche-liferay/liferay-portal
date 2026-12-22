@@ -5,7 +5,6 @@
 
 package com.clarity.solution;
 
-import com.liferay.client.extension.util.spring.boot3.BaseRestController;
 import com.liferay.petra.string.StringBundler;
 
 import org.apache.commons.lang3.StringUtils;
@@ -28,7 +27,7 @@ import org.springframework.web.util.UriComponentsBuilder;
  */
 @RequestMapping("/object/action")
 @RestController
-public class ObjectActionRestController extends BaseRestController {
+public class ObjectActionRestController extends ClarityBaseRestController {
 
 	@PostMapping
 	public ResponseEntity<String> post(

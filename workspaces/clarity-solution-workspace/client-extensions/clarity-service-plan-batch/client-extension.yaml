@@ -1,0 +1,15 @@
+assemble:
+    -   from: batch
+        into: batch
+clarity-service-plan-batch:
+    name: Clarity Service Plan Batch
+    oAuthApplicationHeadlessServer: clarity-service-plan-batch-oahs
+    type: batch
+clarity-service-plan-batch-oahs:
+    .serviceAddress: localhost:8080
+    .serviceScheme: http
+    name: Clarity Service Plan OAuth Application Headless Server
+    scopes:
+        -   Liferay.Headless.Batch.Engine.everything
+        -   Liferay.Object.Admin.REST.everything
+    type: oAuthApplicationHeadlessServer

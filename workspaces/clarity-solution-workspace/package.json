@@ -13,6 +13,10 @@
 	"private": true,
 	"workspaces": {
 		"packages": [
+			"client-extensions/clarity-optical-lens-product-renderer",
+			"client-extensions/clarity-optical-lens-product-type",
+			"client-extensions/clarity-service-plan-product-renderer",
+			"client-extensions/clarity-service-plan-product-type",
 			"client-extensions/clarity-solution-commerce-checkout-step",
 			"client-extensions/clarity-solution-custom-element-distributor-details",
 			"client-extensions/clarity-solution-custom-element-distributors-map-google",
@@ -20,7 +24,9 @@
 			"client-extensions/clarity-solution-custom-element-distributors-table",
 			"client-extensions/clarity-solution-js-import-maps-entry-bar-chart",
 			"client-extensions/clarity-solution-js-import-maps-entry-distributors",
-			"client-extensions/clarity-solution-js-import-maps-entry-distributors-map-osm-with-slots"
+			"client-extensions/clarity-solution-js-import-maps-entry-distributors-map-osm-with-slots",
+			"client-extensions/clarity-theater-show-product-renderer",
+			"client-extensions/clarity-theater-show-product-type"
 		]
 	}
 }

@@ -1,0 +1,321 @@
+{
+	"configuration": {
+		"className": "com.liferay.object.admin.rest.dto.v1_0.ObjectDefinition",
+		"parameters": {
+			"containsHeaders": "true",
+			"createStrategy": "UPSERT",
+			"importStrategy": "ON_ERROR_FAIL",
+			"onErrorFail": "true",
+			"taskItemDelegateName": "DEFAULT",
+			"updateStrategy": "UPDATE"
+		}
+	},
+	"items": [
+		{
+			"active": true,
+			"enableCategorization": false,
+			"enableComments": false,
+			"enableObjectEntryHistory": false,
+			"panelCategoryKey": "control_panel.object",
+			"scope": "company",
+			"status": {
+				"code": 0
+			},
+			"externalReferenceCode": "CLARITY_THEATER_SEAT",
+			"name": "TheaterSeat",
+			"label": {
+				"en_US": "Theater Seat"
+			},
+			"pluralLabel": {
+				"en_US": "Theater Seats"
+			},
+			"titleObjectFieldName": "seatNumber",
+			"objectFields": [
+				{
+					"DBType": "String",
+					"businessType": "Text",
+					"externalReferenceCode": "CLARITY_THEATER_SEAT_NUMBER",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Seat Number"
+					},
+					"name": "seatNumber",
+					"readOnly": "false",
+					"required": true,
+					"state": false,
+					"type": "String",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "String",
+					"businessType": "Text",
+					"externalReferenceCode": "CLARITY_THEATER_SEAT_CATEGORY",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Category"
+					},
+					"name": "category",
+					"readOnly": "false",
+					"required": true,
+					"state": false,
+					"type": "String",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_THEATER_SEAT_X",
+					"indexed": false,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "X"
+					},
+					"name": "positionX",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_THEATER_SEAT_Y",
+					"indexed": false,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Y"
+					},
+					"name": "positionY",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Long",
+					"businessType": "Relationship",
+					"externalReferenceCode": "CLARITY_THEATER_SEAT_PRODUCT",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Show"
+					},
+					"name": "r_productToTheaterSeats_CProductId",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Long",
+					"objectDefinitionExternalReferenceCode1": "L_COMMERCE_PRODUCT_DEFINITION",
+					"objectDefinitionScope1": "company",
+					"objectDefinitionSystem1": true,
+					"objectRelationshipExternalReferenceCode": "CLARITY_PRODUCT_TO_THEATER_SEATS",
+					"relationshipType": "oneToMany",
+					"objectFieldSettings": [
+						{
+							"name": "objectDefinition1ShortName",
+							"value": "CPDefinition"
+						},
+						{
+							"name": "objectRelationshipERCObjectFieldName",
+							"value": "r_productToTheaterSeats_CProductERC"
+						},
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				}
+			]
+		},
+		{
+			"active": true,
+			"enableCategorization": false,
+			"enableComments": false,
+			"enableObjectEntryHistory": false,
+			"panelCategoryKey": "control_panel.object",
+			"scope": "company",
+			"status": {
+				"code": 0
+			},
+			"externalReferenceCode": "CLARITY_SEAT_RESERVATION",
+			"name": "SeatReservation",
+			"label": {
+				"en_US": "Seat Reservation"
+			},
+			"pluralLabel": {
+				"en_US": "Seat Reservations"
+			},
+			"titleObjectFieldName": "seatKey",
+			"objectFields": [
+				{
+					"DBType": "String",
+					"businessType": "Text",
+					"externalReferenceCode": "CLARITY_SEAT_RESERVATION_SEAT_KEY",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Seat Key"
+					},
+					"name": "seatKey",
+					"readOnly": "false",
+					"required": true,
+					"state": false,
+					"type": "String",
+					"objectFieldSettings": [
+						{
+							"name": "uniqueValues",
+							"value": true
+						},
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "String",
+					"businessType": "Text",
+					"externalReferenceCode": "CLARITY_SEAT_RESERVATION_SEAT_NUMBER",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Seat Number"
+					},
+					"name": "seatNumber",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "String",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Long",
+					"businessType": "Relationship",
+					"externalReferenceCode": "CLARITY_SEAT_RESERVATION_ACCOUNT",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Account"
+					},
+					"name": "r_accountToSeatReservations_accountEntryId",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Long",
+					"objectDefinitionExternalReferenceCode1": "L_ACCOUNT",
+					"objectDefinitionScope1": "company",
+					"objectDefinitionSystem1": true,
+					"objectRelationshipExternalReferenceCode": "CLARITY_ACCOUNT_TO_SEAT_RESERVATIONS",
+					"relationshipType": "oneToMany",
+					"objectFieldSettings": [
+						{
+							"name": "objectDefinition1ShortName",
+							"value": "AccountEntry"
+						},
+						{
+							"name": "objectRelationshipERCObjectFieldName",
+							"value": "r_accountToSeatReservations_accountEntryERC"
+						}
+					]
+				},
+				{
+					"DBType": "Long",
+					"businessType": "Relationship",
+					"externalReferenceCode": "CLARITY_SEAT_RESERVATION_ORDER_ITEM",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Order Item"
+					},
+					"name": "r_orderItemToSeatReservations_commerceOrderItemId",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Long",
+					"objectDefinitionExternalReferenceCode1": "L_COMMERCE_ORDER_ITEM",
+					"objectDefinitionScope1": "company",
+					"objectDefinitionSystem1": true,
+					"objectRelationshipExternalReferenceCode": "CLARITY_ORDER_ITEM_TO_SEAT_RESERVATIONS",
+					"relationshipType": "oneToMany",
+					"objectFieldSettings": [
+						{
+							"name": "objectDefinition1ShortName",
+							"value": "CommerceOrderItem"
+						},
+						{
+							"name": "objectRelationshipERCObjectFieldName",
+							"value": "r_orderItemToSeatReservations_commerceOrderItemERC"
+						},
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Long",
+					"businessType": "Relationship",
+					"externalReferenceCode": "CLARITY_SEAT_RESERVATION_PRODUCT",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Show"
+					},
+					"name": "r_productToSeatReservations_CProductId",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Long",
+					"objectDefinitionExternalReferenceCode1": "L_COMMERCE_PRODUCT_DEFINITION",
+					"objectDefinitionScope1": "company",
+					"objectDefinitionSystem1": true,
+					"objectRelationshipExternalReferenceCode": "CLARITY_PRODUCT_TO_SEAT_RESERVATIONS",
+					"relationshipType": "oneToMany",
+					"objectFieldSettings": [
+						{
+							"name": "objectDefinition1ShortName",
+							"value": "CPDefinition"
+						},
+						{
+							"name": "objectRelationshipERCObjectFieldName",
+							"value": "r_productToSeatReservations_CProductERC"
+						},
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,11 @@
+assemble:
+    -   from: build/vite
+        into: static
+clarity-optical-lens-product-renderer:
+    htmlElementName: clarity-optical-lens-product-renderer
+    name: Clarity Optical Lens Product Renderer
+    productTypeName: optical-lens
+    type: commerceProductRenderer
+    urls:
+        -   "*.js"
+    useESM: true

@@ -1,0 +1,11 @@
+assemble:
+    -   from: build/vite
+        into: static
+clarity-theater-show-product-renderer:
+    htmlElementName: clarity-theater-seat-selector
+    name: Clarity Theater Show Product Renderer
+    productTypeName: theater-show
+    type: commerceProductRenderer
+    urls:
+        -   "*.js"
+    useESM: true

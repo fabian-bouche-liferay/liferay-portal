@@ -5,7 +5,6 @@
 
 package com.clarity.solution;
 
-import com.liferay.client.extension.util.spring.boot3.BaseRestController;
 
 import java.util.Objects;
 
@@ -28,7 +27,7 @@ import org.springframework.web.util.UriComponentsBuilder;
  */
 @RequestMapping("/workflow/action")
 @RestController
-public class WorkflowActionRestController extends BaseRestController {
+public class WorkflowActionRestController extends ClarityBaseRestController {
 
 	@PostMapping
 	public ResponseEntity<String> post(

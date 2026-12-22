@@ -1,0 +1,12 @@
+assemble:
+    -   from: build/vite
+        into: static
+clarity-service-plan-product-type:
+    htmlElementName: clarity-service-plan-product-editor
+    name: Clarity Service Plan Product Type
+    productTypeLabel: Service Plan
+    productTypeName: service-plan
+    type: commerceProductType
+    urls:
+        -   "*.js"
+    useESM: true

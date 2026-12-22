@@ -1,18 +1,85 @@
 assemble:
     -   fromTask: bootJar
+clarity-solution-etc-spring-boot-exchange-rate-provider:
+    name: Clarity Exchange Rate Provider
+    oAuth2ApplicationExternalReferenceCode: clarity-solution-etc-spring-boot-oaua
+    resourcePath: /commerce/exchange/rate/provider
+    type: commerceExchangeRateProvider
+clarity-solution-etc-spring-boot-featured-service-plans:
+    cacheTimeToLive: 60
+    name: Featured Service Plans
+    oAuth2ApplicationExternalReferenceCode: clarity-solution-etc-spring-boot-oaua
+    resourcePath: /commerce/product/data/source/featured-service-plans
+    type: commerceProductDataSource
+clarity-solution-etc-spring-boot-minimum-items-discount-rule:
+    cacheTimeToLive: 300
+    name: Has a Minimum Number of Items
+    oAuth2ApplicationExternalReferenceCode: clarity-solution-etc-spring-boot-oaua
+    order: 50
+    resourcePath: /commerce/discount/rule/minimum-items
+    settingLabel: Minimum Number of Items
+    type: commerceDiscountRule
+clarity-solution-etc-spring-boot-minimum-quantity-order-rule:
+    cacheTimeToLive: 300
+    name: Minimum Order Quantity
+    oAuth2ApplicationExternalReferenceCode: clarity-solution-etc-spring-boot-oaua
+    order: 100
+    resourcePath: /commerce/order/rule/minimum-quantity
+    settingNames:
+        -   minimum-quantity
+    type: commerceOrderRule
+clarity-solution-etc-spring-boot-oahs:
+    .serviceAddress: localhost:58081
+    .serviceScheme: http
+    name: Clarity Solution Etc Spring Boot OAuth Application Headless Server
+    scopes:
+        -   c_prescription.everything
+        -   c_seatreservation.everything
+        -   Liferay.Headless.Commerce.Admin.Order.everything
+    type: oAuthApplicationHeadlessServer
 clarity-solution-etc-spring-boot-oaua:
     .serviceAddress: localhost:58081
     .serviceScheme: http
     name: Clarity Solution Etc Spring Boot OAuth Application User Agent
     scopes:
+        -   c_seatreservation.everything
+        -   c_serviceplan.everything.read
+        -   c_theaterseat.everything
         -   Liferay.Headless.Admin.User.everything
         -   Liferay.Headless.Admin.Workflow.everything
+        -   Liferay.Headless.Commerce.Admin.Order.everything
     type: oAuthApplicationUserAgent
 clarity-solution-etc-spring-boot-object-action:
     name: Clarity Solution Etc Spring Boot Object Action
     oAuth2ApplicationExternalReferenceCode: clarity-solution-etc-spring-boot-oaua
     resourcePath: /object/action
     type: objectAction
+clarity-solution-etc-spring-boot-order-validator:
+    name: Clarity Solution Etc Spring Boot Order Validator
+    nestedFields:
+        -   orderItemToSeatReservations
+    oAuth2ApplicationExternalReferenceCode: clarity-solution-etc-spring-boot-oaua
+    priority: 100
+    productTypeNames:
+        -   theater-show
+    resourcePath: /commerce/order/validator
+    type: commerceOrderValidator
+clarity-solution-etc-spring-boot-seat-reservation-action:
+    allowedObjectDefinitionNames:
+        -   CommerceOrderItem
+    name: Clarity Solution Etc Spring Boot Seat Reservation Action
+    oAuth2ApplicationExternalReferenceCode: clarity-solution-etc-spring-boot-oaua
+    resourcePath: /object/action/seat-reservation
+    type: objectAction
+clarity-solution-etc-spring-boot-warranty-order-validator:
+    cacheTimeToLive: 300
+    name: Clarity Warranty Order Validator
+    oAuth2ApplicationExternalReferenceCode: clarity-solution-etc-spring-boot-oaua
+    priority: 15
+    productTypeNames:
+        -   service-plan
+    resourcePath: /commerce/order/validator/warranty
+    type: commerceOrderValidator
 clarity-solution-etc-spring-boot-workflow-action:
     name: Clarity Solution Etc Spring Boot Workflow Action
     oAuth2ApplicationExternalReferenceCode: clarity-solution-etc-spring-boot-oaua

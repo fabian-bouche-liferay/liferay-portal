@@ -1,0 +1,12 @@
+assemble:
+    -   from: build/vite
+        into: static
+clarity-service-plan-product-renderer:
+    htmlElementName: clarity-service-plan-product-renderer
+    includeDefaultRenderer: true
+    name: Clarity Service Plan Product Renderer
+    productTypeName: service-plan
+    type: commerceProductRenderer
+    urls:
+        -   "*.js"
+    useESM: true

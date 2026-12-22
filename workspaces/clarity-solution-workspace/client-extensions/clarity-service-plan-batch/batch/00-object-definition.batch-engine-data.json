@@ -1,0 +1,210 @@
+{
+	"configuration": {
+		"className": "com.liferay.object.admin.rest.dto.v1_0.ObjectDefinition",
+		"parameters": {
+			"containsHeaders": "true",
+			"createStrategy": "UPSERT",
+			"importStrategy": "ON_ERROR_FAIL",
+			"onErrorFail": "true",
+			"taskItemDelegateName": "DEFAULT",
+			"updateStrategy": "UPDATE"
+		}
+	},
+	"items": [
+		{
+			"active": true,
+			"enableCategorization": false,
+			"enableComments": false,
+			"enableObjectEntryHistory": false,
+			"panelCategoryKey": "control_panel.object",
+			"scope": "company",
+			"status": {
+				"code": 0
+			},
+			"externalReferenceCode": "CLARITY_SERVICE_PLAN",
+			"name": "ServicePlan",
+			"label": {
+				"en_US": "Service Plan"
+			},
+			"pluralLabel": {
+				"en_US": "Service Plans"
+			},
+			"titleObjectFieldName": "coverageDuration",
+			"objectFields": [
+				{
+					"DBType": "String",
+					"businessType": "Text",
+					"externalReferenceCode": "CLARITY_SERVICE_PLAN_COVERAGE_DURATION",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Coverage Duration"
+					},
+					"name": "coverageDuration",
+					"readOnly": "false",
+					"required": true,
+					"state": false,
+					"type": "String",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Integer",
+					"businessType": "Integer",
+					"externalReferenceCode": "CLARITY_SERVICE_PLAN_GRACE_PERIOD",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Grace Period (Days)"
+					},
+					"name": "gracePeriod",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Integer",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Integer",
+					"businessType": "Integer",
+					"externalReferenceCode": "CLARITY_SERVICE_PLAN_MAX_NUMBER_OF_CLAIMS",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Max Number of Claims"
+					},
+					"name": "maxNumberOfClaims",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Integer",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Double",
+					"businessType": "Decimal",
+					"externalReferenceCode": "CLARITY_SERVICE_PLAN_MAX_CLAIM_VALUE",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Max Claim Value (USD)"
+					},
+					"name": "maxClaimValue",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Double",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "String",
+					"businessType": "Text",
+					"externalReferenceCode": "CLARITY_SERVICE_PLAN_REPLACEMENT_METHOD",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Replacement Method"
+					},
+					"name": "replacementMethod",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "String",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "String",
+					"businessType": "Text",
+					"externalReferenceCode": "CLARITY_SERVICE_PLAN_UNDERWRITER",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Underwriter"
+					},
+					"name": "underwriter",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "String",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "String",
+					"businessType": "Text",
+					"externalReferenceCode": "CLARITY_SERVICE_PLAN_TERMS_URL",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Terms URL"
+					},
+					"name": "termsUrl",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "String",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					]
+				},
+				{
+					"DBType": "Long",
+					"businessType": "Relationship",
+					"externalReferenceCode": "CLARITY_SERVICE_PLAN_PRODUCT",
+					"indexed": true,
+					"indexedLanguageId": "",
+					"label": {
+						"en_US": "Product"
+					},
+					"name": "r_productToServicePlans_CProductId",
+					"readOnly": "false",
+					"required": false,
+					"state": false,
+					"type": "Long",
+					"objectFieldSettings": [
+						{
+							"name": "storefrontVisibility",
+							"value": "read"
+						}
+					],
+					"objectDefinitionExternalReferenceCode1": "L_COMMERCE_PRODUCT_DEFINITION",
+					"objectDefinitionScope1": "company",
+					"objectDefinitionSystem1": true,
+					"objectRelationshipExternalReferenceCode": "CLARITY_PRODUCT_TO_SERVICE_PLANS",
+					"relationshipType": "oneToMany"
+				}
+			]
+		}
+	]
+}

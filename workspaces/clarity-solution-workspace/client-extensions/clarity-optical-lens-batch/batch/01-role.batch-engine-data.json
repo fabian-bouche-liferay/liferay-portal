@@ -1,0 +1,43 @@
+{
+	"configuration": {
+		"className": "com.liferay.headless.admin.user.dto.v1_0.Role",
+		"parameters": {
+			"containsHeaders": "true",
+			"createStrategy": "UPSERT",
+			"importStrategy": "ON_ERROR_FAIL",
+			"onErrorFail": "true",
+			"taskItemDelegateName": "DEFAULT",
+			"updateStrategy": "PARTIAL_UPDATE"
+		}
+	},
+	"items": [
+		{
+			"externalReferenceCode": "L_BUYER",
+			"rolePermissions": [
+				{
+					"actionIds": [
+						"ADD_OBJECT_ENTRY"
+					],
+					"primaryKey": "0",
+					"resourceName": "com.liferay.object#CLARITY_PRESCRIPTION",
+					"scope": 3
+				}
+			]
+		},
+		{
+			"externalReferenceCode": "CLARITY_PRESCRIPTION_MANAGER",
+			"name": "Clarity Prescription Manager",
+			"roleType": "regular",
+			"rolePermissions": [
+				{
+					"actionIds": [
+						"VIEW"
+					],
+					"primaryKey": "0",
+					"resourceName": "com.liferay.object.model.ObjectDefinition#CLARITY_PRESCRIPTION",
+					"scope": 1
+				}
+			]
+		}
+	]
+}
