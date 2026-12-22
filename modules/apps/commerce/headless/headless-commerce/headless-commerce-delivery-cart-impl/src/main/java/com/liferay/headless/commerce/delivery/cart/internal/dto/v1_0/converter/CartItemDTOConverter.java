@@ -55,7 +55,10 @@ import org.osgi.service.component.annotations.Reference;
 @Component(
 	property = {
 		"default=true",
-		"dto.class.name=com.liferay.headless.commerce.delivery.cart.dto.v1_0.CartItem"
+		"dto.class.name=com.liferay.headless.commerce.delivery.cart.dto.v1_0.CartItem",
+		"extension.audience=storefront",
+		"extension.class.name=com.liferay.commerce.model.CommerceOrderItem",
+		"external.dto.class.name=com.liferay.headless.commerce.delivery.cart.dto.v1_0.CartItem"
 	},
 	service = DTOConverter.class
 )

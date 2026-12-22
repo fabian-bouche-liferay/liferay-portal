@@ -40,9 +40,11 @@ import java.io.Serializable;
 
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
@@ -62,11 +64,20 @@ public class ObjectEntryExtensionProvider extends BaseObjectExtensionProvider {
 			ObjectDefinition objectDefinition = fetchObjectDefinition(
 				companyId, className);
 
-			Map<String, Serializable> extendedProperties =
+			Map<String, Serializable> extendedProperties = new HashMap<>(
 				_objectEntryLocalService.
 					getExtensionDynamicObjectDefinitionTableValues(
 						objectDefinition,
-						getPrimaryKey(entity, objectDefinition));
+						getPrimaryKey(entity, objectDefinition)));
+
+			if (storefrontExtensionRegistry.isStorefront(className)) {
+				Set<String> storefrontObjectFieldNames =
+					_getStorefrontObjectFieldNames(objectDefinition, false);
+
+				Set<String> keys = extendedProperties.keySet();
+
+				keys.retainAll(storefrontObjectFieldNames);
+			}
 
 			List<ObjectField> objectFields =
 				_objectFieldLocalService.getObjectFieldsByBusinessType(
@@ -154,9 +165,22 @@ public class ObjectEntryExtensionProvider extends BaseObjectExtensionProvider {
 		ObjectDefinition objectDefinition = fetchObjectDefinition(
 			companyId, className);
 
+		Set<String> storefrontObjectFieldNames = null;
+
+		if (storefrontExtensionRegistry.isStorefront(className)) {
+			storefrontObjectFieldNames = _getStorefrontObjectFieldNames(
+				objectDefinition, false);
+		}
+
 		for (ObjectField objectField :
 				_objectFieldLocalService.getObjectFields(
 					objectDefinition.getObjectDefinitionId(), false)) {
+
+			if ((storefrontObjectFieldNames != null) &&
+				!storefrontObjectFieldNames.contains(objectField.getName())) {
+
+				continue;
+			}
 
 			String description = ObjectDefinitionUtil.getDescription(
 				objectDefinition, objectField);
@@ -225,6 +249,13 @@ public class ObjectEntryExtensionProvider extends BaseObjectExtensionProvider {
 		long companyId, long userId, String className, Object entity,
 		Map<String, Serializable> extendedProperties) {
 
+		boolean storefront = storefrontExtensionRegistry.isStorefront(
+			className);
+
+		if (storefront && storefrontExtensionRegistry.isReadOnly(className)) {
+			return;
+		}
+
 		try {
 			ObjectDefinition objectDefinition = fetchObjectDefinition(
 				companyId, className);
@@ -245,6 +276,17 @@ public class ObjectEntryExtensionProvider extends BaseObjectExtensionProvider {
 
 				extendedProperties.put(
 					objectField.getName(), (Serializable)value);
+			}
+
+			if (storefront) {
+				Set<String> keys = extendedProperties.keySet();
+
+				keys.retainAll(
+					_getStorefrontObjectFieldNames(objectDefinition, true));
+
+				if (extendedProperties.isEmpty()) {
+					return;
+				}
 			}
 
 			long primaryKey = getPrimaryKey(entity, objectDefinition);
@@ -337,6 +379,39 @@ public class ObjectEntryExtensionProvider extends BaseObjectExtensionProvider {
 					(Serializable)entry.getValue());
 			}
 		}
+	}
+
+	private Set<String> _getStorefrontObjectFieldNames(
+		ObjectDefinition objectDefinition, boolean writable) {
+
+		Set<String> objectFieldNames = new HashSet<>();
+
+		for (ObjectField objectField :
+				_objectFieldLocalService.getObjectFields(
+					objectDefinition.getObjectDefinitionId(), false)) {
+
+			String storefrontVisibility = ObjectFieldSettingUtil.getValue(
+				ObjectFieldSettingConstants.NAME_STOREFRONT_VISIBILITY,
+				objectField);
+
+			if ((storefrontVisibility == null) ||
+				(writable &&
+				 !storefrontVisibility.equals(
+					 ObjectFieldSettingConstants.VALUE_READ_WRITE))) {
+
+				continue;
+			}
+
+			objectFieldNames.add(objectField.getName());
+
+			if (!objectField.isLocalized()) {
+				continue;
+			}
+
+			objectFieldNames.add(objectField.getI18nObjectFieldName());
+		}
+
+		return objectFieldNames;
 	}
 
 	private static final Log _log = LogFactoryUtil.getLog(

@@ -60,6 +60,14 @@ public class DTOMapperImpl implements DTOMapper {
 				public String addingService(
 					ServiceReference<DTOConverter<?, ?>> serviceReference) {
 
+					String extensionClassName =
+						(String)serviceReference.getProperty(
+							"extension.class.name");
+
+					if (extensionClassName != null) {
+						return extensionClassName;
+					}
+
 					String internalDTOClassName =
 						(String)serviceReference.getProperty("dto.class.name");
 

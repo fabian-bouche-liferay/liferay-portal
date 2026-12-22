@@ -111,6 +111,9 @@ public abstract class BaseObjectExtensionProvider implements ExtensionProvider {
 	protected ObjectDefinitionLocalService objectDefinitionLocalService;
 
 	@Reference
+	protected StorefrontExtensionRegistry storefrontExtensionRegistry;
+
+	@Reference
 	protected SystemObjectDefinitionManagerRegistry
 		systemObjectDefinitionManagerRegistry;
 

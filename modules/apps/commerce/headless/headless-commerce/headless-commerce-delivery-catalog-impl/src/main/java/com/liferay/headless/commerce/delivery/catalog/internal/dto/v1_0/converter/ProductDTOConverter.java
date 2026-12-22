@@ -34,7 +34,13 @@ import org.osgi.service.component.annotations.Reference;
  * @author Andrea Sbarra
  */
 @Component(
-	property = {"default=true", "dto.class.name=CPDefinition"},
+	property = {
+		"default=true", "dto.class.name=CPDefinition",
+		"extension.audience=storefront",
+		"extension.class.name=com.liferay.commerce.product.model.CPDefinition",
+		"extension.read.only=true",
+		"external.dto.class.name=com.liferay.headless.commerce.delivery.catalog.dto.v1_0.Product"
+	},
 	service = DTOConverter.class
 )
 public class ProductDTOConverter

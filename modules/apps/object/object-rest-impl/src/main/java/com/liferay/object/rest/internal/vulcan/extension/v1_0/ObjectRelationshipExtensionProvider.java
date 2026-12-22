@@ -5,8 +5,13 @@
 
 package com.liferay.object.rest.internal.vulcan.extension.v1_0;
 
+import com.liferay.object.constants.ObjectFieldConstants;
+import com.liferay.object.constants.ObjectFieldSettingConstants;
 import com.liferay.object.constants.ObjectRelationshipConstants;
+import com.liferay.object.entry.util.ObjectEntryThreadLocal;
+import com.liferay.object.field.setting.util.ObjectFieldSettingUtil;
 import com.liferay.object.model.ObjectDefinition;
+import com.liferay.object.model.ObjectField;
 import com.liferay.object.model.ObjectRelationship;
 import com.liferay.object.relationship.util.ObjectRelationshipUtil;
 import com.liferay.object.rest.dto.v1_0.ObjectEntry;
@@ -20,6 +25,8 @@ import com.liferay.object.rest.manager.v1_0.ObjectRelationshipElementsParser;
 import com.liferay.object.rest.manager.v1_0.ObjectRelationshipElementsParserRegistry;
 import com.liferay.object.scope.ObjectScopeProvider;
 import com.liferay.object.scope.ObjectScopeProviderRegistry;
+import com.liferay.object.service.ObjectEntryLocalService;
+import com.liferay.object.service.ObjectFieldLocalService;
 import com.liferay.object.service.ObjectRelationshipLocalService;
 import com.liferay.object.service.ObjectRelationshipService;
 import com.liferay.portal.kernel.dao.orm.QueryUtil;
@@ -28,6 +35,7 @@ import com.liferay.portal.kernel.service.GroupLocalService;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.UserLocalService;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.HashMapBuilder;
 import com.liferay.portal.kernel.util.LocaleUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.kernel.util.Validator;
@@ -46,11 +54,14 @@ import jakarta.ws.rs.core.UriInfo;
 
 import java.io.Serializable;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
@@ -69,6 +80,12 @@ public class ObjectRelationshipExtensionProvider
 
 		ObjectDefinition objectDefinition = fetchObjectDefinition(
 			companyId, className);
+
+		if (storefrontExtensionRegistry.isStorefront(className)) {
+			return NestedFieldsSupplier.supply(
+				nestedFieldName -> _getStorefrontRelatedObjectEntries(
+					entity, objectDefinition, nestedFieldName));
+		}
 
 		return NestedFieldsSupplier.supply(
 			nestedFieldName -> {
@@ -161,12 +178,18 @@ public class ObjectRelationshipExtensionProvider
 		ObjectDefinition objectDefinition = fetchObjectDefinition(
 			companyId, className);
 
+		boolean storefront = storefrontExtensionRegistry.isStorefront(
+			className);
+
 		for (ObjectRelationship objectRelationship :
 				_objectRelationshipLocalService.getAllObjectRelationships(
 					objectDefinition.getObjectDefinitionId())) {
 
 			if (!objectRelationship.isAllowedObjectRelationshipType(
-					objectRelationship.getType())) {
+					objectRelationship.getType()) ||
+				(storefront &&
+				 !_isStorefrontObjectRelationship(
+					 objectDefinition, objectRelationship))) {
 
 				continue;
 			}
@@ -212,6 +235,10 @@ public class ObjectRelationshipExtensionProvider
 			long companyId, long userId, String className, Object entity,
 			Map<String, Serializable> extendedProperties, boolean partialUpdate)
 		throws Exception {
+
+		if (storefrontExtensionRegistry.isStorefront(className)) {
+			return;
+		}
 
 		ObjectDefinition objectDefinition = fetchObjectDefinition(
 			companyId, className);
@@ -339,6 +366,147 @@ public class ObjectRelationshipExtensionProvider
 		return PropertyDefinition.PropertyType.MULTIPLE_ELEMENT;
 	}
 
+	private Serializable _getStorefrontRelatedObjectEntries(
+			Object entity, ObjectDefinition objectDefinition,
+			String objectRelationshipName)
+		throws Exception {
+
+		ObjectRelationship objectRelationship =
+			_objectRelationshipLocalService.
+				fetchObjectRelationshipByObjectDefinitionId(
+					objectDefinition.getObjectDefinitionId(),
+					objectRelationshipName);
+
+		if ((objectRelationship == null) ||
+			!_isStorefrontObjectRelationship(
+				objectDefinition, objectRelationship)) {
+
+			return null;
+		}
+
+		Set<String> objectFieldNames = new HashSet<>();
+
+		for (ObjectField objectField :
+				_objectFieldLocalService.getObjectFields(
+					objectRelationship.getObjectDefinitionId2())) {
+
+			// A relationship field of the child points to a parent that the
+			// buyer may not see, such as another buyer's cart line
+
+			String storefrontVisibility = ObjectFieldSettingUtil.getValue(
+				ObjectFieldSettingConstants.NAME_STOREFRONT_VISIBILITY,
+				objectField);
+
+			if (objectField.compareBusinessType(
+					ObjectFieldConstants.BUSINESS_TYPE_RELATIONSHIP) ||
+				(storefrontVisibility == null)) {
+
+				continue;
+			}
+
+			objectFieldNames.add(objectField.getName());
+		}
+
+		// The storefront DTO converter only returns entities that the buyer
+		// can see in the current channel and account, so related object
+		// entries are read through their parent, without their own
+		// permissions
+
+		List<com.liferay.object.model.ObjectEntry> objectEntries = null;
+
+		boolean skipObjectEntryResourcePermission =
+			ObjectEntryThreadLocal.isSkipObjectEntryResourcePermission();
+
+		try {
+			ObjectEntryThreadLocal.setSkipObjectEntryResourcePermission(true);
+
+			objectEntries = _objectEntryLocalService.getRelatedObjectEntries(
+				0, objectRelationship.getObjectRelationshipId(), null, true,
+				getPrimaryKey(entity, objectDefinition), true, null,
+				QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+		}
+		finally {
+			ObjectEntryThreadLocal.setSkipObjectEntryResourcePermission(
+				skipObjectEntryResourcePermission);
+		}
+
+		ArrayList<HashMap<String, Serializable>> relatedObjectEntries =
+			new ArrayList<>();
+
+		for (com.liferay.object.model.ObjectEntry objectEntry : objectEntries) {
+			HashMap<String, Serializable> values =
+				HashMapBuilder.<String, Serializable>put(
+					"externalReferenceCode",
+					objectEntry.getExternalReferenceCode()
+				).put(
+					"id", objectEntry.getObjectEntryId()
+				).build();
+
+			Map<String, Serializable> objectEntryValues =
+				objectEntry.getValues();
+
+			for (String objectFieldName : objectFieldNames) {
+				values.put(
+					objectFieldName, objectEntryValues.get(objectFieldName));
+			}
+
+			relatedObjectEntries.add(values);
+		}
+
+		if (Objects.equals(
+				objectRelationship.getType(),
+				ObjectRelationshipConstants.TYPE_ONE_TO_ONE)) {
+
+			if (relatedObjectEntries.isEmpty()) {
+				return null;
+			}
+
+			return relatedObjectEntries.get(0);
+		}
+
+		return relatedObjectEntries;
+	}
+
+	private boolean _isStorefrontObjectRelationship(
+			ObjectDefinition objectDefinition,
+			ObjectRelationship objectRelationship)
+		throws Exception {
+
+		if ((objectRelationship.getObjectDefinitionId1() !=
+				objectDefinition.getObjectDefinitionId()) ||
+			(objectRelationship.getObjectFieldId2() == 0) ||
+			(!Objects.equals(
+				objectRelationship.getType(),
+				ObjectRelationshipConstants.TYPE_ONE_TO_MANY) &&
+			 !Objects.equals(
+				 objectRelationship.getType(),
+				 ObjectRelationshipConstants.TYPE_ONE_TO_ONE))) {
+
+			return false;
+		}
+
+		ObjectDefinition relatedObjectDefinition =
+			objectDefinitionLocalService.getObjectDefinition(
+				objectRelationship.getObjectDefinitionId2());
+
+		if (!relatedObjectDefinition.isActive() ||
+			relatedObjectDefinition.isUnmodifiableSystemObject()) {
+
+			return false;
+		}
+
+		String storefrontVisibility = ObjectFieldSettingUtil.getValue(
+			ObjectFieldSettingConstants.NAME_STOREFRONT_VISIBILITY,
+			_objectFieldLocalService.getObjectField(
+				objectRelationship.getObjectFieldId2()));
+
+		if (storefrontVisibility == null) {
+			return false;
+		}
+
+		return true;
+	}
+
 	private void _relateNestedObjectEntry(
 			ObjectDefinition objectDefinition,
 			ObjectRelationship objectRelationship, long primaryKey,
@@ -402,7 +570,13 @@ public class ObjectRelationshipExtensionProvider
 	private GroupLocalService _groupLocalService;
 
 	@Reference
+	private ObjectEntryLocalService _objectEntryLocalService;
+
+	@Reference
 	private ObjectEntryManagerRegistry _objectEntryManagerRegistry;
+
+	@Reference
+	private ObjectFieldLocalService _objectFieldLocalService;
 
 	@Reference
 	private ObjectRelationshipElementsParserRegistry

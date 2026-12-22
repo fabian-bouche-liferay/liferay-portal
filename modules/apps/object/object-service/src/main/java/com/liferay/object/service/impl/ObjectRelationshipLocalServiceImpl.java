@@ -21,6 +21,7 @@ import com.liferay.object.exception.ObjectDefinitionScopeException;
 import com.liferay.object.exception.ObjectEntryGroupIdException;
 import com.liferay.object.exception.ObjectFieldDBColumnNameException;
 import com.liferay.object.exception.ObjectFieldNameException;
+import com.liferay.object.exception.ObjectFieldSettingValueException;
 import com.liferay.object.exception.ObjectRelationshipDeletionTypeException;
 import com.liferay.object.exception.ObjectRelationshipEdgeException;
 import com.liferay.object.exception.ObjectRelationshipNameException;
@@ -1410,6 +1411,9 @@ public class ObjectRelationshipLocalServiceImpl
 					objectFieldLabelMap = objectRelationship.getLabelMap();
 				}
 
+				String storefrontVisibility = _getStorefrontVisibility(
+					objectField);
+
 				objectField = _addObjectField(
 					objectField.getExternalReferenceCode(), user,
 					objectDefinition1, objectDefinition2, objectField.getName(),
@@ -1417,6 +1421,13 @@ public class ObjectRelationshipLocalServiceImpl
 					objectField.getReadOnly(),
 					objectField.getReadOnlyConditionExpression(), type,
 					objectField.isRequired(), system);
+
+				if (storefrontVisibility != null) {
+					_objectFieldSettingLocalService.addObjectFieldSetting(
+						user.getUserId(), objectField.getObjectFieldId(),
+						ObjectFieldSettingConstants.NAME_STOREFRONT_VISIBILITY,
+						storefrontVisibility);
+				}
 			}
 			else {
 				objectField = _addObjectField(
@@ -1708,6 +1719,37 @@ public class ObjectRelationshipLocalServiceImpl
 		return StringBundler.concat(
 			objectRelationship.getCompanyId(), StringPool.POUND,
 			objectRelationship.getObjectRelationshipId());
+	}
+
+	private String _getStorefrontVisibility(ObjectField objectField)
+		throws PortalException {
+
+		for (ObjectFieldSetting objectFieldSetting :
+				objectField.getObjectFieldSettings()) {
+
+			if (!objectFieldSetting.compareName(
+					ObjectFieldSettingConstants.NAME_STOREFRONT_VISIBILITY)) {
+
+				continue;
+			}
+
+			String value = objectFieldSetting.getValue();
+
+			if (!Objects.equals(
+					value, ObjectFieldSettingConstants.VALUE_READ) &&
+				!Objects.equals(
+					value, ObjectFieldSettingConstants.VALUE_READ_WRITE)) {
+
+				throw new ObjectFieldSettingValueException.InvalidValue(
+					objectField.getName(),
+					ObjectFieldSettingConstants.NAME_STOREFRONT_VISIBILITY,
+					value);
+			}
+
+			return value;
+		}
+
+		return null;
 	}
 
 	private boolean _hasManyToManyObjectRelationshipMappingTableValues(

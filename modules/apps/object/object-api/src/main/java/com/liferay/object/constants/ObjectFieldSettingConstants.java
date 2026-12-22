@@ -66,6 +66,9 @@ public class ObjectFieldSettingConstants {
 	public static final String NAME_STORAGE_DL_FOLDER_PATH =
 		"storageDLFolderPath";
 
+	public static final String NAME_STOREFRONT_VISIBILITY =
+		"storefrontVisibility";
+
 	public static final String NAME_SUFFIX = "suffix";
 
 	public static final String NAME_TIME_STORAGE = "timeStorage";
@@ -93,6 +96,10 @@ public class ObjectFieldSettingConstants {
 	public static final String VALUE_MAX = "MAX";
 
 	public static final String VALUE_MIN = "MIN";
+
+	public static final String VALUE_READ = "read";
+
+	public static final String VALUE_READ_WRITE = "readWrite";
 
 	public static final String VALUE_SUM = "SUM";
 

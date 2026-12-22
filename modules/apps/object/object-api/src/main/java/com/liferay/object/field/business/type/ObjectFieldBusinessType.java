@@ -251,10 +251,27 @@ public interface ObjectFieldBusinessType {
 			getAllowedObjectFieldSettingsNames());
 		notAllowedObjectFieldSettingsNames.removeAll(
 			getRequiredObjectFieldSettingsNames(objectField));
+		notAllowedObjectFieldSettingsNames.remove(
+			ObjectFieldSettingConstants.NAME_STOREFRONT_VISIBILITY);
 
 		if (!notAllowedObjectFieldSettingsNames.isEmpty()) {
 			throw new ObjectFieldSettingNameException.NotAllowedNames(
 				objectField.getName(), notAllowedObjectFieldSettingsNames);
+		}
+
+		String storefrontVisibility = objectFieldSettingsValuesMap.get(
+			ObjectFieldSettingConstants.NAME_STOREFRONT_VISIBILITY);
+
+		if ((storefrontVisibility != null) &&
+			!storefrontVisibility.equals(
+				ObjectFieldSettingConstants.VALUE_READ) &&
+			!storefrontVisibility.equals(
+				ObjectFieldSettingConstants.VALUE_READ_WRITE)) {
+
+			throw new ObjectFieldSettingValueException.InvalidValue(
+				objectField.getName(),
+				ObjectFieldSettingConstants.NAME_STOREFRONT_VISIBILITY,
+				storefrontVisibility);
 		}
 
 		validateObjectFieldSettingsDefaultValue(

@@ -24,6 +24,7 @@ import com.liferay.object.exception.ObjectDefinitionScopeException;
 import com.liferay.object.exception.ObjectEntryGroupIdException;
 import com.liferay.object.exception.ObjectFieldDBColumnNameException;
 import com.liferay.object.exception.ObjectFieldNameException;
+import com.liferay.object.exception.ObjectFieldSettingValueException;
 import com.liferay.object.exception.ObjectRelationshipDeletionTypeException;
 import com.liferay.object.exception.ObjectRelationshipEdgeException;
 import com.liferay.object.exception.ObjectRelationshipNameException;
@@ -206,6 +207,7 @@ public class ObjectRelationshipLocalServiceTest {
 			_objectDefinition1, _objectDefinition2);
 		_testAddObjectRelationshipWithObjectField();
 		_testAddObjectRelationshipWithPriority();
+		_testAddObjectRelationshipWithStorefrontVisibility();
 		_testCreateManyToManyObjectRelationshipTable(_objectDefinition1, false);
 		_testCreateManyToManyObjectRelationshipTable(_objectDefinition1, true);
 
@@ -1639,6 +1641,35 @@ public class ObjectRelationshipLocalServiceTest {
 			).build());
 	}
 
+	private ObjectRelationship _addObjectRelationshipWithStorefrontVisibility(
+			String objectFieldName, String storefrontVisibility)
+		throws Exception {
+
+		ObjectFieldSetting objectFieldSetting =
+			_objectFieldSettingLocalService.createObjectFieldSetting(0L);
+
+		objectFieldSetting.setName(
+			ObjectFieldSettingConstants.NAME_STOREFRONT_VISIBILITY);
+		objectFieldSetting.setValue(storefrontVisibility);
+
+		return _objectRelationshipLocalService.addObjectRelationship(
+			RandomTestUtil.randomString(), TestPropsValues.getUserId(),
+			_objectDefinition1.getObjectDefinitionId(),
+			_objectDefinition2.getObjectDefinitionId(),
+			new ObjectFieldBuilder(
+			).externalReferenceCode(
+				RandomTestUtil.randomString()
+			).labelMap(
+				RandomTestUtil.randomLocaleStringMap()
+			).name(
+				objectFieldName
+			).objectFieldSettings(
+				Collections.singletonList(objectFieldSetting)
+			).readOnly(
+				ObjectFieldConstants.READ_ONLY_FALSE
+			).build());
+	}
+
 	private void _assertObjectLayoutTab(
 			int expectedSize, ObjectLayoutTab objectLayoutTab)
 		throws Exception {
@@ -2103,6 +2134,39 @@ public class ObjectRelationshipLocalServiceTest {
 			objectRelationship2);
 		_objectRelationshipLocalService.deleteObjectRelationship(
 			objectRelationship3);
+	}
+
+	private void _testAddObjectRelationshipWithStorefrontVisibility()
+		throws Exception {
+
+		String objectFieldName =
+			ObjectRelationshipUtil.getObjectRelationshipFieldName(
+				_objectDefinition1, "a" + RandomTestUtil.randomString());
+
+		AssertUtils.assertFailure(
+			ObjectFieldSettingValueException.InvalidValue.class,
+			StringBundler.concat(
+				"The value invalid of setting \"storefrontVisibility\" is ",
+				"invalid for object field \"", objectFieldName, "\""),
+			() -> _addObjectRelationshipWithStorefrontVisibility(
+				objectFieldName, "invalid"));
+
+		ObjectRelationship objectRelationship =
+			_addObjectRelationshipWithStorefrontVisibility(
+				objectFieldName, ObjectFieldSettingConstants.VALUE_READ);
+
+		ObjectFieldSetting objectFieldSetting =
+			_objectFieldSettingLocalService.fetchObjectFieldSetting(
+				objectRelationship.getObjectFieldId2(),
+				ObjectFieldSettingConstants.NAME_STOREFRONT_VISIBILITY);
+
+		Assert.assertNotNull(objectFieldSetting);
+		Assert.assertEquals(
+			ObjectFieldSettingConstants.VALUE_READ,
+			objectFieldSetting.getValue());
+
+		_objectRelationshipLocalService.deleteObjectRelationship(
+			objectRelationship);
 	}
 
 	private void _testCreateManyToManyObjectRelationshipTable(
