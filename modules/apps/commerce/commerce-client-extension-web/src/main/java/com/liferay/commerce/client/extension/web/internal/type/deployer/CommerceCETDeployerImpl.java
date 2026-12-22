@@ -5,12 +5,26 @@
 
 package com.liferay.commerce.client.extension.web.internal.type.deployer;
 
+import com.liferay.client.extension.constants.ClientExtensionEntryConstants;
 import com.liferay.client.extension.type.CET;
 import com.liferay.client.extension.type.CommerceCheckoutStepCET;
+import com.liferay.client.extension.type.CommerceProductRendererCET;
+import com.liferay.client.extension.type.CommerceProductTypeCET;
 import com.liferay.client.extension.type.deployer.CommerceCETDeployer;
+import com.liferay.commerce.client.extension.web.internal.util.ClientExtensionCPContentListEntryRenderer;
+import com.liferay.commerce.client.extension.web.internal.util.ClientExtensionCPContentRenderer;
+import com.liferay.commerce.client.extension.web.internal.util.ClientExtensionCPDefinitionScreenNavigationCategory;
+import com.liferay.commerce.client.extension.web.internal.util.ClientExtensionCPDefinitionScreenNavigationEntry;
+import com.liferay.commerce.client.extension.web.internal.util.ClientExtensionCPType;
 import com.liferay.commerce.client.extension.web.internal.util.ClientExtensionCommerceCheckoutStep;
 import com.liferay.commerce.payment.service.CommercePaymentMethodGroupRelLocalService;
+import com.liferay.commerce.product.content.render.CPContentRenderer;
+import com.liferay.commerce.product.content.render.list.entry.CPContentListEntryRenderer;
+import com.liferay.commerce.product.service.CPDefinitionLocalService;
+import com.liferay.commerce.product.type.CPType;
 import com.liferay.commerce.util.CommerceCheckoutStep;
+import com.liferay.frontend.taglib.servlet.taglib.ScreenNavigationCategory;
+import com.liferay.frontend.taglib.servlet.taglib.ScreenNavigationEntry;
 import com.liferay.oauth.client.LocalOAuthClient;
 import com.liferay.oauth2.provider.service.OAuth2ApplicationLocalService;
 import com.liferay.portal.catapult.PortalCatapult;
@@ -22,6 +36,7 @@ import jakarta.servlet.ServletContext;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceRegistration;
@@ -37,6 +52,44 @@ public class CommerceCETDeployerImpl implements CommerceCETDeployer {
 
 	@Override
 	public List<ServiceRegistration<?>> deploy(CET cet) {
+		if (Objects.equals(
+				cet.getType(),
+				ClientExtensionEntryConstants.TYPE_COMMERCE_PRODUCT_RENDERER)) {
+
+			return Arrays.asList(
+				_register(
+					CPContentRenderer.class,
+					new ClientExtensionCPContentRenderer(
+						(CommerceProductRendererCET)cet,
+						_defaultCPContentRenderer)));
+		}
+
+		if (Objects.equals(
+				cet.getType(),
+				ClientExtensionEntryConstants.TYPE_COMMERCE_PRODUCT_TYPE)) {
+
+			CommerceProductTypeCET commerceProductTypeCET =
+				(CommerceProductTypeCET)cet;
+
+			return Arrays.asList(
+				_register(
+					CPContentListEntryRenderer.class,
+					new ClientExtensionCPContentListEntryRenderer(
+						commerceProductTypeCET,
+						_defaultCPContentListEntryRenderer)),
+				_register(
+					CPType.class,
+					new ClientExtensionCPType(commerceProductTypeCET)),
+				_register(
+					ScreenNavigationCategory.class,
+					new ClientExtensionCPDefinitionScreenNavigationCategory(
+						commerceProductTypeCET)),
+				_register(
+					ScreenNavigationEntry.class,
+					new ClientExtensionCPDefinitionScreenNavigationEntry(
+						commerceProductTypeCET, _cpDefinitionLocalService)));
+		}
+
 		return Arrays.asList(
 			_register(
 				CommerceCheckoutStep.class,
@@ -65,6 +118,17 @@ public class CommerceCETDeployerImpl implements CommerceCETDeployer {
 	@Reference
 	private CommercePaymentMethodGroupRelLocalService
 		_commercePaymentMethodGroupRelLocalService;
+
+	@Reference
+	private CPDefinitionLocalService _cpDefinitionLocalService;
+
+	@Reference(
+		target = "(commerce.product.content.list.entry.renderer.key=list-entry-default)"
+	)
+	private CPContentListEntryRenderer _defaultCPContentListEntryRenderer;
+
+	@Reference(target = "(commerce.product.content.renderer.key=default)")
+	private CPContentRenderer _defaultCPContentRenderer;
 
 	@Reference
 	private Http _http;
